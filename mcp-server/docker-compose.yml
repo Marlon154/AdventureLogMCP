@@ -1,0 +1,32 @@
+# Standalone compose file for the AdventureLog MCP server.
+#
+# To add this service to an existing AdventureLog stack, see the
+# "Adding to an existing stack" section in README.md.
+#
+# Usage:
+#   cp .env.example .env   # fill in ADVENTURELOG_URL and ADVENTURELOG_API_KEY
+#   docker compose up -d
+
+services:
+  adventurelog-mcp:
+    build: .
+    # or use a pre-built image once published:
+    # image: ghcr.io/seanmorley15/adventurelog-mcp:latest
+    restart: unless-stopped
+    ports:
+      - "${MCP_PORT:-3001}:3001"
+    environment:
+      ADVENTURELOG_URL: ${ADVENTURELOG_URL:-http://server:8000}
+      ADVENTURELOG_API_KEY: ${ADVENTURELOG_API_KEY}
+      MCP_TRANSPORT: ${MCP_TRANSPORT:-sse}
+      MCP_PORT: "3001"
+    # Attach to the same network as the AdventureLog stack so the
+    # internal URL http://server:8000 resolves correctly.
+    # Replace "adventurelog_default" with the actual network name
+    # (check with: docker network ls).
+    networks:
+      - adventurelog_default
+
+networks:
+  adventurelog_default:
+    external: true

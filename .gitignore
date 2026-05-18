@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Env
+.env
+!.env.example
+
+# Editors
+.DS_Store
+.idea/
+.vscode/
+
+# VitePress / Node
+documentation/node_modules/
+documentation/.vitepress/cache/
+documentation/.vitepress/dist/
+documentation/pnpm-lock.yaml
