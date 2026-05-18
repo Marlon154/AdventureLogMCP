@@ -27,7 +27,7 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that g
 ## Prerequisites
 
 - A running AdventureLog instance (v0.11 or later)
-- An API key — create one at **Settings → Admin Panel → Token** in AdventureLog
+- A personal API key — create one at **Settings → Security** (or `/settings?tab=security`) in AdventureLog. Enter a name, click **Create Key**, and copy the full `al_…` value immediately — it is only shown once.
 
 ## Quick start — Claude Desktop (stdio)
 

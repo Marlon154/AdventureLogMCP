@@ -10,7 +10,7 @@ def _headers() -> dict[str, str]:
     if not _API_KEY:
         raise ValueError(
             "ADVENTURELOG_API_KEY environment variable is not set. "
-            "Create an API key at /settings?tab=security and set it."
+            "Create an API key at Settings → Security in AdventureLog."
         )
     return {"X-API-Key": _API_KEY}
 

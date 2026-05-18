@@ -6,6 +6,7 @@ from typing import Any
 
 import uvicorn
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from adventurelog_mcp import client
@@ -14,6 +15,17 @@ app = FastAPI(
     title="AdventureLog",
     description="Travel data tools: locations, trips, visits, checklists, activities, and more.",
     version="1.0.0",
+)
+
+# ALLOWED_ORIGINS: comma-separated list of origins that may call this API.
+# Set to your Open WebUI URL, e.g. "http://192.168.1.10:3000".
+# Defaults to localhost only.
+_origins = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(",")]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_origins,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 
