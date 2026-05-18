@@ -27,7 +27,7 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that g
 ## Prerequisites
 
 - A running AdventureLog instance (v0.11 or later)
-- An API key — create one at **Settings → Security** in AdventureLog
+- An API key — create one at **Settings → Admin Panel → Token** in AdventureLog
 
 ## Quick start — Claude Desktop (stdio)
 
@@ -47,7 +47,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
       "command": "adventurelog-mcp",
       "env": {
         "ADVENTURELOG_URL": "https://adventurelog.example.com",
-        "ADVENTURELOG_API_KEY": "al_your_key_here"
+        "ADVENTURELOG_API_KEY": "add_your_key_here"
       }
     }
   }

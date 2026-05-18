@@ -12,7 +12,7 @@ ENV MCP_TRANSPORT=sse
 ENV MCP_PORT=3001
 # Set at runtime:
 # ENV ADVENTURELOG_URL=http://server:8000
-# ENV ADVENTURELOG_API_KEY=al_your_key_here
+# ENV ADVENTURELOG_API_KEY=add_your_key_here
 
 EXPOSE 3001
 
