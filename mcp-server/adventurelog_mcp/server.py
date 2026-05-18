@@ -5,7 +5,8 @@ import os
 from mcp.server.fastmcp import FastMCP
 from adventurelog_mcp import client
 
-mcp = FastMCP("AdventureLog")
+_port = int(os.environ.get("MCP_PORT", "3001"))
+mcp = FastMCP("AdventureLog", host="0.0.0.0", port=_port)
 
 
 # ---------------------------------------------------------------------------
@@ -1201,11 +1202,7 @@ def reverse_geocode(latitude: float, longitude: float) -> str:
 
 def main() -> None:
     transport = os.environ.get("MCP_TRANSPORT", "stdio")
-    if transport in ("sse", "streamable-http"):
-        port = int(os.environ.get("MCP_PORT", "3001"))
-        mcp.run(transport=transport, host="0.0.0.0", port=port)
-    else:
-        mcp.run()
+    mcp.run(transport=transport)
 
 
 if __name__ == "__main__":
