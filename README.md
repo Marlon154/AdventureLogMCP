@@ -95,10 +95,15 @@ Add `ADVENTURELOG_API_KEY=al_your_key_here` to your existing `.env` file, then:
 docker compose up -d adventurelog-mcp
 ```
 
-### Connect your MCP client
+### Connect your client
+
+**Open WebUI** — Admin Panel → Settings → Tools → add:
+```
+http://adventurelog-mcp:3001
+```
+Open WebUI fetches `/openapi.json` automatically and registers all tools.
 
 **Claude Desktop** — add to `claude_desktop_config.json`:
-
 ```json
 {
   "mcpServers": {
@@ -108,8 +113,14 @@ docker compose up -d adventurelog-mcp
   }
 }
 ```
+Set `MCP_MODE=mcp` in the container environment to switch to SSE transport.
 
-**Other SSE-capable MCP clients** — point them at `http://<host>:3001/sse`.
+### Modes
+
+| `MCP_MODE` | Transport | URL | Use with |
+|---|---|---|---|
+| `api` (default) | OpenAPI / REST | `http://host:3001` | Open WebUI, any OpenAPI client |
+| `mcp` | SSE | `http://host:3001/sse` | Claude Desktop, MCP clients |
 
 ---
 

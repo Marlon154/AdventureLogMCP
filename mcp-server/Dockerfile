@@ -7,8 +7,8 @@ COPY adventurelog_mcp/ ./adventurelog_mcp/
 
 RUN pip install --no-cache-dir .
 
-# Transport: "sse" or "streamable-http" for HTTP mode, "stdio" for local subprocess
-ENV MCP_TRANSPORT=sse
+# MODE: "mcp" (SSE transport) or "api" (OpenAPI/REST for Open WebUI)
+ENV MCP_MODE=api
 ENV MCP_PORT=3001
 # Set at runtime:
 # ENV ADVENTURELOG_URL=http://server:8000
@@ -16,4 +16,4 @@ ENV MCP_PORT=3001
 
 EXPOSE 3001
 
-CMD ["adventurelog-mcp"]
+CMD ["sh", "-c", "if [ \"$MCP_MODE\" = 'api' ]; then adventurelog-api; else adventurelog-mcp; fi"]
