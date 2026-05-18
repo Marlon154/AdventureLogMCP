@@ -9,9 +9,7 @@
 
 services:
   adventurelog-mcp:
-    build: .
-    # or use a pre-built image once published:
-    # image: ghcr.io/seanmorley15/adventurelog-mcp:latest
+    build: https://github.com/Marlon154/AdventureLogMCP.git#main:mcp-server
     restart: unless-stopped
     ports:
       - "${MCP_PORT:-3001}:3001"

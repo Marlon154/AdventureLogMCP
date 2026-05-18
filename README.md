@@ -6,23 +6,23 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that g
 
 55 tools covering every part of AdventureLog:
 
-| Area | Tools |
-|---|---|
-| Locations | list, get, create, update, delete |
-| Visits | list, add, update, delete |
-| Collections / trips | list, get, create, update, delete |
-| Notes | list, get, create, update, delete |
-| Lodging | list, create, update, delete |
-| Transportation | list, create, update, delete |
-| Checklists | list, create, update, delete |
-| Checklist items | list, create, update, toggle, delete |
-| Categories | list, create, delete |
-| Activities | list, create, delete |
-| Trails | list, create, delete |
-| World travel | countries, visited regions, visited cities (mark/unmark) |
-| Search | full-text search across all content |
-| Stats | travel statistics |
-| Reverse geocode | coordinates → city/region/country |
+| Area                | Tools                                                    |
+|---------------------|----------------------------------------------------------|
+| Locations           | list, get, create, update, delete                        |
+| Visits              | list, add, update, delete                                |
+| Collections / trips | list, get, create, update, delete                        |
+| Notes               | list, get, create, update, delete                        |
+| Lodging             | list, create, update, delete                             |
+| Transportation      | list, create, update, delete                             |
+| Checklists          | list, create, update, delete                             |
+| Checklist items     | list, create, update, toggle, delete                     |
+| Categories          | list, create, delete                                     |
+| Activities          | list, create, delete                                     |
+| Trails              | list, create, delete                                     |
+| World travel        | countries, visited regions, visited cities (mark/unmark) |
+| Search              | full-text search across all content                      |
+| Stats               | travel statistics                                        |
+| Reverse geocode     | coordinates → city/region/country                        |
 
 ## Prerequisites
 
@@ -56,22 +56,29 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
 
 Restart Claude Desktop — the AdventureLog tools will appear automatically.
 
-## Docker — adding to an existing AdventureLog stack
+## Docker
 
-This is the recommended approach when AdventureLog is already running via Docker Compose.
+### Portainer (recommended for self-hosters)
 
-### 1. Get your API key
+1. In Portainer, go to **Stacks → Add stack → Repository**
+2. Set the repository URL to `https://github.com/Marlon154/AdventureLogMCP`
+3. Leave the compose path as `docker-compose.yml`
+4. Under **Environment variables**, add:
+   - `ADVENTURELOG_API_KEY` → your API key
+   - `ADVENTURELOG_URL` → `http://server:8000` (internal) or your public backend URL
+5. Deploy — Portainer clones the repo and builds the image automatically.
 
-In AdventureLog, go to **Settings → Security**, create a key, and copy it.
+> The `adventurelog_default` Docker network must exist (it's created by the AdventureLog stack). Find the exact name with `docker network ls` and set it in the stack's compose if needed.
 
-### 2. Add the service to your `docker-compose.yml`
+The MCP server will be reachable at `http://<host>:3001/sse`.
 
-Paste this block into your existing AdventureLog `docker-compose.yml` alongside the `web`, `server`, and `db` services:
+### Adding to an existing `docker-compose.yml`
+
+Paste this block alongside your `web`, `server`, and `db` services:
 
 ```yaml
   adventurelog-mcp:
-    build:
-      context: ./adventurelog-mcp/mcp-server   # path to this repo's mcp-server/ dir
+    build: https://github.com/Marlon154/AdventureLogMCP.git#main:mcp-server
     restart: unless-stopped
     ports:
       - "3001:3001"
@@ -82,19 +89,15 @@ Paste this block into your existing AdventureLog `docker-compose.yml` alongside 
       MCP_PORT: "3001"
 ```
 
-Add `ADVENTURELOG_API_KEY=al_your_key_here` to your existing `.env` file.
-
-### 3. Start the service
+Add `ADVENTURELOG_API_KEY=al_your_key_here` to your existing `.env` file, then:
 
 ```bash
 docker compose up -d adventurelog-mcp
 ```
 
-The MCP server is now reachable at `http://<host>:3001/sse`.
+### Connect your MCP client
 
-### 4. Connect your MCP client
-
-**Claude Desktop** — add to config:
+**Claude Desktop** — add to `claude_desktop_config.json`:
 
 ```json
 {

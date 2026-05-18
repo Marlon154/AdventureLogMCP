@@ -1,0 +1,17 @@
+services:
+  adventurelog-mcp:
+    build: ./mcp-server
+    restart: unless-stopped
+    ports:
+      - "${MCP_PORT:-3001}:3001"
+    environment:
+      ADVENTURELOG_URL: ${ADVENTURELOG_URL:-http://server:8000}
+      ADVENTURELOG_API_KEY: ${ADVENTURELOG_API_KEY}
+      MCP_TRANSPORT: ${MCP_TRANSPORT:-sse}
+      MCP_PORT: "3001"
+    networks:
+      - adventurelog_default
+
+networks:
+  adventurelog_default:
+    external: true
